@@ -1,29 +1,46 @@
 # Titlu proiect
-### Student(i)
+Money Manager
+
+### Student
+Schipor Devis
 
 ## Descriere
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+Aplicatia va ajuta utilizatorul sa isi gestioneze bugetul personal, sa isi urmareasca veniturile si cheltuielile, sa obtina o imagine clara asupra situatiei financiare.
 
 ## Obiective
-Lorem ipsum
+Generale:
+- Implementarea unei interfete grafice folosind JavaFX sau Swing
+- Gestionarea datelor intr-o baza de date relationala
+- Impartirea codului in pachete, metode - clean code
+- Documentarea codului folosind JavaDoc
+- Testarea automata a proiectului prin scrierea de teste unitare
 
-* ob1
-* ob2
-* ob3
-    - sob31
-    - sob32
-    - ...
-* ....
+Obiective referitoare la functionalitati:
+- Implementarea unui sistem de filtrare, sortare și raportare a datelor financiare.
+- Realizarea unei analize financiare automate (calcule, indicatori, sugestii)
+- Integrarea unor grafice vizuale pentru o prezentare intuitivă a veniturilor și cheltuielilor
+- (Optional) Implementarea autentificarii si salvarii datelor per utilizator
 
-## Arhitectura
-Lorem ipsum ...
+Obiectiv final: o aplicatie complet functionala, cu interfata grafica, capabila sa stocheze si sa analizeze date financiare reale intr-o baza de date SQL 
 
-![Alt text](documentatie-ghid-utlizare-raport/diagrama-clase.png)
-
-Lorem ipsum ...
+## Arhitectura (draft - va fi completata ulterior)
+Clase principale:
+- Cont: gestioneaza informatiile despre conturi financiare
+- Tranzactie: reprezinta o operatie de venit/cheltuiala
+- Categorie: clasifica tranzactiile pe tipuri
+- Utilizator: gestioneaza datele personale (in cazul mai multor utilizatori) si preferintele
+- RaportFinanciar: genereaza statistici si grafice
+- Buget: stabileste limite per categorie/cont
+- DatabaseManager: gestioneaza conexiunea si operatiile cu baza de date
 
 ## Functionalitati/Exemple utilizare
-Lorem ipsum
+ Utilizatorul va putea sa: 
+- gestioneze unul sau mai multe conturi
+- gestioneze tranzactii de tip venit sau cheltuiala, pe mai multe categorii personalizabile
+- gestioneze categorii de venit / cheltuieli ("Mancare", "Haine", "Transport", "Salariu")
+- filtreze/sorteze tranzactiile dupa tip/categorie/perioada/interval etc
+- vizualizeze cheltuielile si veniturile sub forma de grafice pentru o analiza mai buna a situatiei financiare
+- vizualizeze indicatori financiari automati precum: economii lunare/ media cheltuielilor/ atentionari (ex: "Luna aceasta cheltuielile pentru iesiri in oras au crescut cu 25% fata de luna trecuta").
 
-### Resurse
-Markdown Guide, [Online] Available: https://www.markdownguide.org/basic-syntax/ [accesed: Mar 14, 1706]
+### Resurse (se va completa ulterior)
+
