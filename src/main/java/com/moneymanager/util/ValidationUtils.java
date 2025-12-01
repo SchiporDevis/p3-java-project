@@ -1,4 +1,4 @@
-package util;
+package com.moneymanager.util;
 
 public class ValidationUtils {
 

@@ -1,4 +1,4 @@
-package service;
+package com.moneymanager.service;
 
 public class AccountService {
 

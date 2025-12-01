@@ -1,4 +1,4 @@
-package model;
+package com.moneymanager.model;
 
 public class GoalContribution {
 	

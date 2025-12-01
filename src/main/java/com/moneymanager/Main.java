@@ -5,4 +5,3 @@ public class Main {
     	System.out.println("Money Manager start");
     }
 }
-// packages: model, dao, service, ui

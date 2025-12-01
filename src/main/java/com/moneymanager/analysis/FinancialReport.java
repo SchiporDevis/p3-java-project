@@ -1,4 +1,4 @@
-package analysis;
+package com.moneymanager.analysis;
 
 public class FinancialReport {
 
