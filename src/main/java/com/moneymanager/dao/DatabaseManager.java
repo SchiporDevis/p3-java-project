@@ -11,7 +11,7 @@ public class DatabaseManager {
 		return DriverManager.getConnection(URL);
 	}
 	
-	public static void intializeDatabase() {
+	public static void initializeDatabase() {
 		try (Connection conn = getConnection()) {
 			
 			InputStream is = DatabaseManager.class.getResourceAsStream("/db/schema.sql");
