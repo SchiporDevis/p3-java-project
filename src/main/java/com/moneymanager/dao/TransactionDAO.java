@@ -79,4 +79,22 @@ public class TransactionDAO {
 		
 		return 0;
 	}
+	
+	public double sumByCategoryAndDateRange(int categoryId, String startDate, String endDate) {
+	    String sql = "SELECT COALESCE(SUM(amount),0) FROM transactions WHERE category_id=? AND date BETWEEN ? AND ?";
+	    try (Connection conn = DatabaseManager.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+	        stmt.setInt(1, categoryId);
+	        stmt.setString(2, startDate);
+	        stmt.setString(3, endDate);
+
+	        ResultSet rs = stmt.executeQuery();
+	        return rs.next() ? rs.getDouble(1) : 0;
+
+	    } catch (SQLException e) {
+	        throw new RuntimeException(e);
+	    }
+	}
+
 }
