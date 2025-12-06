@@ -99,4 +99,35 @@ public class CategoryDAO {
 		return list;
 	}
 	
+	public boolean exists(int id) {
+	    String sql = "SELECT 1 FROM categories WHERE id=?";
+	    try (Connection conn = DatabaseManager.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+	        stmt.setInt(1, id);
+	        ResultSet rs = stmt.executeQuery();
+	        return rs.next();
+
+	    } catch (SQLException e) {
+	        throw new RuntimeException(e);
+	    }
+	}
+
+	public boolean isExpense(int id) {
+	    String sql = "SELECT type FROM categories WHERE id=?";
+	    try (Connection conn = DatabaseManager.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+	        stmt.setInt(1, id);
+	        ResultSet rs = stmt.executeQuery();
+
+	        if (!rs.next()) return false;
+	        return rs.getString("type").equals("EXPENSE"); // presupui enum EXPENSE/INCOME
+
+	    } catch (SQLException e) {
+	        throw new RuntimeException(e);
+	    }
+	}
+
+	
 }
