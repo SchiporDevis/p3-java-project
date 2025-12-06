@@ -2,6 +2,8 @@ package com.moneymanager.model;
 
 import java.time.YearMonth;
 
+import com.moneymanager.dao.TransactionDAO;
+
 public class Budget {
 	private int id;
 	private int categoryId;
@@ -41,4 +43,12 @@ public class Budget {
     public void setPeriod(YearMonth period) { 
     	this.period = period; 
     }
+    
+    public double getCurrentAmount(TransactionDAO dao) {
+        YearMonth p = getPeriod();
+        String start = p.atDay(1).toString();
+        String end = p.atEndOfMonth().toString();
+        return dao.sumByCategoryAndDateRange(categoryId, start, end);
+    }
+
 }
