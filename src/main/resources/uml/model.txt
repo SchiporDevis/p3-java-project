@@ -1,0 +1,112 @@
+Account - Transaction
+AnAccount can have 0 or more transactions
+Every Transaction is part of a single Account.
+
+Category - Transaction
+A Category can be used by 0 or more transactions.
+A Transaction is part of a single Category.
+
+Category - Budget
+A Category can have 0 or more budgets.
+A Budget is defined for a single Category.
+
+Goal - GoalContribution
+A Goal is completed by 0 or more GoalContributions.
+A GoalContributions is part of a single Goal.
+
+Account - GoalContribution
+An Account can finance 0 or more GoalContributions.
+A GoalContribution comes from a single Account.
+
+Transaction - Transaction (Transfer)
+A transaction can be part of a transfer.
+The transfer is represented by 2 transactions.
+
+
++------------------+
+|     Account      |
++------------------+
+| id : int         |
+| name : String    |
+| initialBalance   |
++------------------+
+        1
+        |
+        | accountId
+        |
+        | 0..*
++------------------+
+|   Transaction    |
++------------------+
+| id : int         |
+| accountId : int  |
+| categoryId : int |
+| amount : double  |
+| date : LocalDate |
+| description      |
+| type             |
+| isTransfer       |
+| transferPairId   |
++------------------+
+        |
+        | categoryId
+        |
+        1
++------------------+
+|    Category      |
++------------------+
+| id : int         |
+| name : String    |
+| type             |
++------------------+
+        |
+        | categoryId
+        |
+        | 0..*
++------------------+
+|     Budget       |
++------------------+
+| id : int         |
+| categoryId : int |
+| limitAmount      |
+| period : YearMonth|
++------------------+
+
+
++------------------+
+|      Goal        |
++------------------+
+| id : int         |
+| name             |
+| targetAmount     |
+| currentAmount    |
+| createdAt        |
+| deadline         |
++------------------+
+        1
+        |
+        | goalId
+        |
+        | 0..*
++-----------------------+
+|  GoalContribution     |
++-----------------------+
+| id : int              |
+| goalId : int          |
+| accountId : int       |
+| amount : double       |
+| date : LocalDate      |
++-----------------------+
+        |
+        | accountId
+        |
+        1
++------------------+
+|     Account      |
++------------------+
+
+
+TRANSFER RELATION:
+------------------
+Transaction 0..1 ---- 1 Transaction
+        (transferPairId)
