@@ -6,8 +6,17 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Data Access Object for {@link Account}
+ * Provides database operations for financial accounts.
+ */
+
 public class AccountDAO {
 	
+	/**
+	 * Inserts a new account into the database.
+	 * @param a Account object
+	 */
 	public void insert(Account a) {
 		String sql = "INSERT INTO accounts(name, initial_balance) VALUES(?, ?)";
 		
@@ -23,6 +32,10 @@ public class AccountDAO {
 		
 	}
 	
+	/**
+	 * Updates an existing account from the database.
+	 * @param c Account object
+	 */
 	public void update(Account a) {
 		String sql = "UPDATE accounts SET name=?, initial_balance=? WHERE id=?";
 		
@@ -38,6 +51,10 @@ public class AccountDAO {
 		}
 	}
 	
+	/**
+	 * Deletes an account from the database by its identifier.
+	 * @param id Unique account identifier
+	 */
 	public void delete(int id) {
 		String sql = "DELETE FROM accounts WHERE id=?";
 		
@@ -51,6 +68,11 @@ public class AccountDAO {
 		}
 	}
 	
+	/**
+	 * Returns an account by its identifier.
+	 * @param id Unique account identifier
+	 * @return the account by its identifier
+	 */
 	public Account getById(int id) {
 		String sql = "SELECT * FROM accounts WHERE id=?";
 		Account a = null;
@@ -73,6 +95,10 @@ public class AccountDAO {
 		return a;
 	}
 	
+	/**
+	 * Returns a list with all accounts.
+	 * @return list of all accounts
+	 */
 	public List<Account> getAll() {
 		List<Account> list = new ArrayList<>();
 		String sql = "SELECT * FROM accounts";

@@ -1,9 +1,12 @@
 package com.moneymanager.dao;
 
 import java.sql.*;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 
+/**
+ * Utility class responsible for managing JDBC database connections.
+ * The database engine and connection parameters are configured at 
+ * application startup and remain constant during runtime.
+ */
 public final class DatabaseManager {
 	
 	private static String url;
@@ -11,8 +14,20 @@ public final class DatabaseManager {
 	private static String pass;
 	private static String driver;
 	
+	/**
+	 * Prevents instantiation of this utility class
+	 */
 	private DatabaseManager() {}
 	
+	/**
+	 * Configures the database connection parameters and loads the JDBC driver.
+	 * This method must be called once at application startup before any database action.
+	 * @param driverClass JDBC driver class name
+	 * @param dbUrl JDBC connection URL
+	 * @param dbUser database username
+	 * @param dbPass database password
+	 * @throws RuntimeException if the JDBC driver cannot be loaded
+	 */
 	public static void configure(String driverClass, String dbUrl, String dbUser, String dbPass) { 
 		driver = driverClass;
 		url = dbUrl;
@@ -26,6 +41,12 @@ public final class DatabaseManager {
 		}
 	}
 		
+	/**
+     * Returns a new database connection using the configured parameters.
+     *
+     * @return active JDBC {@link Connection}
+     * @throws SQLException if a database access error occurs
+     */
 	public static Connection getConnection() throws SQLException {
 			return DriverManager.getConnection(url, user, pass);
 	}

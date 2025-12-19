@@ -1,5 +1,9 @@
 package com.moneymanager.model;
 
+/**
+ * Represents a financial account used to store money.
+ * An account has an initial balance and is associated with transactions.
+ */
 public class Account {
 	private int id;
 	private String name;

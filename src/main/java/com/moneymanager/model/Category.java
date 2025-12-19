@@ -1,7 +1,14 @@
 package com.moneymanager.model;
 
+/**
+ * Represents a transaction category.
+ * Categories are classified as income or expense.
+ */
 public class Category {
 	
+    /**
+     * Defines the type of transactions associated with the category.
+     */
 	public enum TransactionType {
 		INCOME,
 		EXPENSE

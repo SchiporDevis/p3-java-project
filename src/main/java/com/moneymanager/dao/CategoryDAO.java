@@ -6,8 +6,16 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Data Access Object for {@link Category}.
+ * Provides database operations for transaction categories.
+ */
 public class CategoryDAO {
 	
+	/**
+	 * Inserts a new category into the database.
+	 * @param c Category object
+	 */
 	public void insert(Category c) {
 		String sql = "INSERT INTO categories(name, type) VALUES(?, ?)";
 		
@@ -23,6 +31,10 @@ public class CategoryDAO {
 		}
 	}
 	
+	/**
+	 * Updates an existing category from the database.
+	 * @param c Category object
+	 */
 	public void update(Category c) {
 		String sql = "UPDATE categories SET name=?, type=? WHERE id=?";
 		
@@ -39,6 +51,10 @@ public class CategoryDAO {
 		} 
 	}
 	
+	/**
+	 * Deletes a category from the database by its identifier.
+	 * @param id Unique category identifier
+	 */
 	public void delete(int id) {
         String sql = "DELETE FROM categories WHERE id=?";
 
@@ -52,6 +68,11 @@ public class CategoryDAO {
         }
     }
 	
+	/**
+	 * Returns a category by its identifier.
+	 * @param id Unique category identifier
+	 * @return the category by its identifier
+	 */
 	public Category getById(int id) {
 		String sql = "SELECT * FROM categories WHERE id=?";
 		Category c = null;
@@ -74,6 +95,10 @@ public class CategoryDAO {
         return c;
 	}
 	
+	/**
+	 * Returns a list with all categories.
+	 * @return list of all categories
+	 */
 	public List<Category> getAll() {
 		List<Category> list = new ArrayList<>();
 		String sql = "SELECT * FROM categories";
@@ -99,6 +124,11 @@ public class CategoryDAO {
 		return list;
 	}
 	
+	/**
+	 * Checks whether a category exists.
+	 * @param id Unique category identifier
+	 * @return true if exists or false
+	 */
 	public boolean exists(int id) {
 	    String sql = "SELECT 1 FROM categories WHERE id=?";
 	    try (Connection conn = DatabaseManager.getConnection();
@@ -113,6 +143,11 @@ public class CategoryDAO {
 	    }
 	}
 
+	/**
+	 * Checks whether a category is an expense
+	 * @param id Unique category identifier
+	 * @return true if expense or false
+	 */
 	public boolean isExpense(int id) {
 	    String sql = "SELECT type FROM categories WHERE id=?";
 	    try (Connection conn = DatabaseManager.getConnection();

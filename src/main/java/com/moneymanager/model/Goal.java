@@ -2,6 +2,10 @@ package com.moneymanager.model;
 
 import java.time.LocalDate;
 
+
+/**
+ * Represents a financial goal with a target amount and optional deadline.
+ */
 public class Goal {
 	private int id;
 	private String name;

@@ -2,6 +2,10 @@ package com.moneymanager.model;
 
 import java.time.LocalDate;
 
+
+/**
+ * Represents a transaction (monetary contribution) made toward a financial goal.
+ */
 public class GoalContribution {
 	private int id;
 	private int goalId;

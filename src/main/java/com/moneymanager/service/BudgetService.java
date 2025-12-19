@@ -7,6 +7,10 @@ import com.moneymanager.model.Budget;
 
 import java.time.YearMonth;
 
+/**
+ * Service layer for {@link Budget}.
+ * Handles validation and business rules before database operations.
+ */
 public class BudgetService {
 
     private final BudgetDAO budgetDAO;
@@ -19,6 +23,15 @@ public class BudgetService {
         this.categoryDAO = categoryDAO;
     }
 
+    /**
+     * Creates a new monthly budget for a specific category.
+     *
+     * @param categoryId Unique category identifier
+     * @param limitAmount budget spending limit
+     * @param period budget month and year
+     * @throws IllegalArgumentException if validation fails
+     * @throws IllegalStateException if a budget already exists for the given period
+     */
     public void createBudget(int categoryId, double limitAmount, YearMonth period) {
 
         if (limitAmount <= 0)
@@ -41,6 +54,12 @@ public class BudgetService {
         budgetDAO.insert(b);
     }
 
+    /**
+     * Updates an existing budget.
+     *
+     * @param b budget to be updated
+     * @throws IllegalArgumentException if the budget is invalid or not found
+     */
     public void updateBudget(Budget b) {
 
         if (b.getLimitAmount() <= 0)
@@ -52,12 +71,26 @@ public class BudgetService {
         budgetDAO.update(b);
     }
 
+    /**
+     * Computes the total amount spent for a given category and period.
+     *
+     * @param categoryId category identifier
+     * @param period budget period
+     * @return total spent amount
+     */
     public double computeCurrentAmount(int categoryId, YearMonth period) {
         String from = period.atDay(1).toString();
         String to = period.atEndOfMonth().toString();
         return transactionDAO.sumByCategoryAndDateRange(categoryId, from, to);
     }
 
+    /**
+     * Computes the remaining available budget for a given category and period.
+     *
+     * @param categoryId category identifier
+     * @param period budget period
+     * @return remaining budget amount, or 0 if no budget exists
+     */
     public double computeRemaining(int categoryId, YearMonth period) {
         Budget b = budgetDAO.getForPeriod(categoryId, period);
         if (b == null)

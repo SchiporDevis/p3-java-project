@@ -2,8 +2,15 @@ package com.moneymanager.model;
 
 import java.time.LocalDate;
 
+/**
+ * Represents a financial transaction.
+ * A transaction can be an income, an expense, or part of a transfer between accounts.
+ */
 public class Transaction {
 	
+	/**
+     * Defines the transaction type.
+     */
 	public enum TransactionType {
 		INCOME,
 		EXPENSE

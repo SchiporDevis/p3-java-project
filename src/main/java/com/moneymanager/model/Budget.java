@@ -1,8 +1,11 @@
 package com.moneymanager.model;
-
 import java.time.YearMonth;
-
 import com.moneymanager.dao.TransactionDAO;
+
+/**
+ * Represents a monthly budget assigned to a specific expense category.
+ * The budget defines a spending limit for a given period.
+ */
 
 public class Budget {
 	private int id;
@@ -44,6 +47,9 @@ public class Budget {
     	this.period = period; 
     }
     
+    /**
+     * Computes the total amount spent in this budget period.
+     */
     public double getCurrentAmount(TransactionDAO dao) {
         YearMonth p = getPeriod();
         String start = p.atDay(1).toString();

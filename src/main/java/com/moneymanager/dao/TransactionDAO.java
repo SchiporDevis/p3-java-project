@@ -9,10 +9,18 @@ import java.sql.*;
 import java.util.*;
 import java.time.LocalDate;
 
+/**
+ * Data Access Object for {@link Transaction}
+ * Provides database operations for financial transactions.
+ */
 public class TransactionDAO {
 	
+	/**
+	 * Inserts a new transaction into the database.
+	 * @param t Transaction object
+	 */
 	public void insert(Transaction t) {
-		String sql = "INSERT INTO transactions(account_id, category, amount, date, description, type, is_transfer, pair_id) VALUES(?, ?, ?, ?, ?, ?, ?, ?)";
+		String sql = "INSERT INTO transactions(account_id, category_id, amount, date, description, type, is_transfer, pair_id) VALUES(?, ?, ?, ?, ?, ?, ?, ?)";
 		
 		try (Connection conn = DatabaseManager.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 			
@@ -31,6 +39,11 @@ public class TransactionDAO {
 		}
 	}
 	
+	/**
+	 * Returns a list with all transactions for an account.
+	 * @param accountId Unique account identifier
+	 * @return list with all account transactions
+	 */
 	public List<Transaction> getByAccount(int accountId) {
 		List<Transaction> list = new ArrayList<>();
 		String sql = "SELECT * FROM transactions WHERE account_id=?";
@@ -61,6 +74,11 @@ public class TransactionDAO {
 		return list;
 	}
 	
+	/**
+	 * Computes the sum of transaction amounts for an account.
+	 * @param accountId Unique account identifier
+	 * @return sum of transaction amouns for the account
+	 */
 	public double getSumForAccount(int accountId) {
 		String sql = "SELECT SUM(amount) as total FROM transactions WHERE account_id=?";
 		
@@ -80,6 +98,14 @@ public class TransactionDAO {
 		return 0;
 	}
 	
+	/**
+	 * Computes the sum of transaction amounts for a category
+	 * within a given date range.
+	 * @param categoryId Unique category identifier
+	 * @param startDate Start of date range
+	 * @param endDate End of date range
+	 * @return sum of transaction amounts for the cateogry in the date range
+	 */
 	public double sumByCategoryAndDateRange(int categoryId, String startDate, String endDate) {
 	    String sql = "SELECT COALESCE(SUM(amount),0) FROM transactions WHERE category_id=? AND date BETWEEN ? AND ?";
 	    try (Connection conn = DatabaseManager.getConnection();

@@ -1,11 +1,20 @@
 package com.moneymanager.dao;
 
 import com.moneymanager.model.Budget;
+
 import java.sql.*;
 import java.time.YearMonth;
 
+/**
+ * Data Access Object for {@link Budget}.
+ * Provides database operations for category budgets.
+ */
 public class BudgetDAO {
 
+	/**
+	 * Inserts a new budget into the database.
+	 * @param b Budget object
+	 */
     public void insert(Budget b) {
         String sql = "INSERT INTO budgets(category_id, limit_amount, period) VALUES(?, ?, ?)";
 
@@ -22,6 +31,10 @@ public class BudgetDAO {
         }
     }
 
+    /**
+	 * Updates an existing budget from the database.
+	 * @param b Budget object
+	 */
     public void update(Budget b) {
         String sql = "UPDATE budgets SET category_id=?, limit_amount=?, period=? WHERE id=?";
 
@@ -39,6 +52,10 @@ public class BudgetDAO {
         }
     }
 
+    /**
+	 * Returns a budget from the database by its identifier.
+	 * @param id Unique budget identifier
+	 */
     public Budget getById(int id) {
         String sql = "SELECT * FROM budgets WHERE id=?";
         Budget b = null;
@@ -64,6 +81,12 @@ public class BudgetDAO {
         return b;
     }
 
+    /**
+     * Returns a budget for a given category and period.
+     * @param categoryId Unique category identifier
+     * @param period YearMonth object for the month
+     * @return the budget or null if not found
+     */
     public Budget getForPeriod(int categoryId, YearMonth period) {
         String sql = "SELECT * FROM budgets WHERE category_id=? AND period=?";
         Budget b = null;
