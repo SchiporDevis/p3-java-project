@@ -75,6 +75,43 @@ public class TransactionDAO {
 	}
 	
 	/**
+	 * Returns all transactions across all accounts.
+	 */
+	public List<Transaction> getAll() {
+		List<Transaction> list = new ArrayList<>();
+		String sql = "SELECT * FROM transactions";
+
+		try (Connection conn = DatabaseManager.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+			ResultSet rs = stmt.executeQuery();
+			while (rs.next()) {
+				list.add(mapRow(rs));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return list;
+	}
+
+	/**
+	 * Returns the most recent N transactions ordered by date descending.
+	 */
+	public List<Transaction> getRecent(int limit) {
+		List<Transaction> list = new ArrayList<>();
+		String sql = "SELECT * FROM transactions ORDER BY date DESC LIMIT ?";
+
+		try (Connection conn = DatabaseManager.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+			stmt.setInt(1, limit);
+			ResultSet rs = stmt.executeQuery();
+			while (rs.next()) {
+				list.add(mapRow(rs));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return list;
+	}
+
+	/**
 	 * Computes the sum of transaction amounts for an account.
 	 * @param accountId Unique account identifier
 	 * @return sum of transaction amouns for the account
@@ -121,6 +158,39 @@ public class TransactionDAO {
 	    } catch (SQLException e) {
 	        throw new RuntimeException(e);
 	    }
+	}
+
+	/**
+	 * Sums transaction amounts by type within an optional date range.
+	 * If startDate or endDate is null, an open-ended bound is used.
+	 */
+	public double sumByType(TransactionType type, LocalDate startDate, LocalDate endDate) {
+		String sql = "SELECT COALESCE(SUM(amount),0) FROM transactions WHERE type=? AND date BETWEEN ? AND ?";
+		LocalDate start = startDate != null ? startDate : LocalDate.of(1,1,1);
+		LocalDate end = endDate != null ? endDate : LocalDate.of(9999,12,31);
+		try (Connection conn = DatabaseManager.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+			stmt.setString(1, type.name());
+			stmt.setString(2, start.toString());
+			stmt.setString(3, end.toString());
+			ResultSet rs = stmt.executeQuery();
+			return rs.next() ? rs.getDouble(1) : 0;
+		} catch (SQLException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	private Transaction mapRow(ResultSet rs) throws SQLException {
+		Transaction t = new Transaction();
+		t.setId(rs.getInt("id"));
+		t.setAccountId(rs.getInt("account_id"));
+		t.setCategoryId(rs.getInt("category_id"));
+		t.setAmount(rs.getDouble("amount"));
+		t.setDate(LocalDate.parse(rs.getString("date")));
+		t.setDescription(rs.getString("description"));
+		t.setType(TransactionType.valueOf(rs.getString("type")));
+		t.setTransfer(rs.getBoolean("is_transfer"));
+		t.setTransferPairId((Integer) rs.getObject("pair_id"));
+		return t;
 	}
 
 }

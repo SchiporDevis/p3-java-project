@@ -3,6 +3,7 @@ package com.moneymanager.service;
 import com.moneymanager.dao.CategoryDAO;
 import com.moneymanager.dao.TransactionDAO;
 import com.moneymanager.model.Transaction;
+import com.moneymanager.model.Transaction.TransactionType;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -66,5 +67,21 @@ public class TransactionService {
      */
     public double computeAccountTotal(int accountId) {
         return transactionDAO.getSumForAccount(accountId);
+    }
+
+    public List<Transaction> getAll() {
+        return transactionDAO.getAll();
+    }
+
+    public List<Transaction> getRecent(int limit) {
+        return transactionDAO.getRecent(limit);
+    }
+
+    public double sumIncome(LocalDate start, LocalDate end) {
+        return transactionDAO.sumByType(TransactionType.INCOME, start, end);
+    }
+
+    public double sumExpenses(LocalDate start, LocalDate end) {
+        return transactionDAO.sumByType(TransactionType.EXPENSE, start, end);
     }
 }
