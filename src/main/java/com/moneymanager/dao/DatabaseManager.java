@@ -51,5 +51,13 @@ public final class DatabaseManager {
 			return DriverManager.getConnection(url, user, pass);
 	}
 	
+	/**
+	 * Closes the database connection.
+	 * @throws SQLException if a database access error occurs
+	 */
+	public static void closeConnection() throws SQLException {
+		// Note: Individual connections should be closed in their try-with-resources blocks.
+		// This method is a placeholder for any global cleanup if needed.
+	}
 	
 }
