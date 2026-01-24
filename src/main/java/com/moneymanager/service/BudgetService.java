@@ -98,4 +98,15 @@ public class BudgetService {
 
         return b.getLimitAmount() - computeCurrentAmount(categoryId, period);
     }
+
+    /**
+     * Fetches the existing budget for a category and period.
+     *
+     * @param categoryId category identifier
+     * @param period budget period
+     * @return the existing budget, or null if no budget exists for the given category and period
+     */
+    public Budget getForPeriod(int categoryId, YearMonth period) {
+        return budgetDAO.getForPeriod(categoryId, period);
+    }
 }
