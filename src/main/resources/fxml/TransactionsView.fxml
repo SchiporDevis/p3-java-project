@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.moneymanager.ui.TransactionsController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16" />
+    </padding>
+    <top>
+        <Label text="Transactions" styleClass="label-title" />
+    </top>
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colType" text="Type" />
+                <TableColumn fx:id="colAmount" text="Amount" />
+                <TableColumn fx:id="colDate" text="Date" />
+                <TableColumn fx:id="colDescription" text="Description" />
+            </columns>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12" />
+            </padding>
+            <children>
+                <Label text="Add Transaction" />
+                <ComboBox fx:id="accountSelector" promptText="Select Account" />
+                <ComboBox fx:id="typeBox" promptText="Type" />
+                <ComboBox fx:id="categoryBox" promptText="Category" />
+                <TextField fx:id="amountField" promptText="Amount" />
+                <DatePicker fx:id="datePicker" />
+                <TextField fx:id="descriptionField" promptText="Description (optional)" />
+                <HBox spacing="8">
+                    <children>
+                        <Button fx:id="addBtn" text="Add" styleClass="button-success" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </right>
+</BorderPane>

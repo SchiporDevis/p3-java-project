@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.moneymanager.ui.BudgetsController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16" />
+    </padding>
+    <top>
+        <Label text="Budgets" styleClass="label-title" />
+    </top>
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12" />
+            </padding>
+            <children>
+                <Label text="Manage Budget" />
+                <ComboBox fx:id="categoryBox" promptText="Expense category" />
+                <TextField fx:id="limitField" promptText="Limit amount" />
+                <DatePicker fx:id="monthPicker" promptText="Any day in month" />
+                <HBox spacing="8">
+                    <children>
+                        <Button fx:id="createBtn" text="Create Budget" styleClass="button-success" />
+                        <Button fx:id="updateBtn" text="Update Existing" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

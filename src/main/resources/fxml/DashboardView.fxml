@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.moneymanager.ui.DashboardController" spacing="20">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+    <children>
+        <Label text="Dashboard" styleClass="label-title" />
+        <HBox spacing="8">
+            <children>
+                <Label text="From:" />
+                <DatePicker fx:id="fromPicker" />
+                <Label text="To:" />
+                <DatePicker fx:id="toPicker" />
+                <Button fx:id="applyPeriodBtn" text="Apply" />
+            </children>
+        </HBox>
+        <!-- Cards Grid - takes priority, visible without scrolling -->
+        <GridPane fx:id="cards" hgap="20" vgap="20" />
+        
+        <!-- Recent Transactions Table - below cards with controlled height -->
+        <VBox spacing="8" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Recent Transactions" styleClass="label-subtitle" />
+                <TableView fx:id="recentTable" prefHeight="250" maxHeight="350">
+                    <columns>
+                        <TableColumn fx:id="colType" text="Type" />
+                        <TableColumn fx:id="colAmount" text="Amount" />
+                        <TableColumn fx:id="colDate" text="Date" />
+                        <TableColumn fx:id="colAccount" text="Account" />
+                        <TableColumn fx:id="colDesc" text="Description" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</VBox>

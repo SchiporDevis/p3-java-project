@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.moneymanager.ui.GoalsController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16" />
+    </padding>
+    <top>
+        <Label text="Goals" styleClass="label-title" />
+    </top>
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colName" text="Name" />
+                <TableColumn fx:id="colTarget" text="Target" />
+                <TableColumn fx:id="colCurrent" text="Current" />
+            </columns>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12" />
+            </padding>
+            <children>
+                <Label text="Manage Goals" />
+                <TextField fx:id="nameField" promptText="Goal name" />
+                <TextField fx:id="targetField" promptText="Target amount" />
+                <DatePicker fx:id="deadlinePicker" />
+                <HBox spacing="8">
+                    <children>
+                        <Button fx:id="createBtn" text="Create Goal" styleClass="button-success" />
+                    </children>
+                </HBox>
+                <Separator />
+                <Label text="Add Contribution" />
+                <TextField fx:id="contribField" promptText="Contribution amount" />
+                <Button fx:id="contribBtn" text="Add to Selected" />
+            </children>
+        </VBox>
+    </right>
+</BorderPane>

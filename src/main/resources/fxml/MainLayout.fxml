@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="root"
+            fx:controller="com.moneymanager.ui.MainLayoutController">
+    <top>
+        <HBox style="-fx-background-color: #040917;" spacing="12">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16" />
+            </padding>
+            <children>
+                <Label text="💰 Money Manager" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" />
+            </children>
+        </HBox>
+    </top>
+    <left>
+        <VBox fx:id="navBox" spacing="10" style="-fx-background-color: #040917;">
+            <padding>
+                <Insets top="14" right="14" bottom="14" left="14" />
+            </padding>
+        </VBox>
+    </left>
+    <center>
+        <!-- content placeholder -->
+    </center>
+</BorderPane>
