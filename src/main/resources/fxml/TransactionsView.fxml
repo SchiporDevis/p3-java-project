@@ -16,9 +16,11 @@
     <center>
         <TableView fx:id="table">
             <columns>
-                <TableColumn fx:id="colType" text="Type" />
-                <TableColumn fx:id="colAmount" text="Amount" />
                 <TableColumn fx:id="colDate" text="Date" />
+                <TableColumn fx:id="colType" text="Type" />
+                <TableColumn fx:id="colCategory" text="Category" />
+                <TableColumn fx:id="colAccount" text="Account" />
+                <TableColumn fx:id="colAmount" text="Amount" />
                 <TableColumn fx:id="colDescription" text="Description" />
             </columns>
         </TableView>
@@ -34,13 +36,16 @@
                 <ComboBox fx:id="typeBox" promptText="Type" />
                 <ComboBox fx:id="categoryBox" promptText="Category" />
                 <TextField fx:id="amountField" promptText="Amount" />
-                <DatePicker fx:id="datePicker" />
+                <DatePicker fx:id="datePicker" promptText="Date" />
                 <TextField fx:id="descriptionField" promptText="Description (optional)" />
                 <HBox spacing="8">
                     <children>
                         <Button fx:id="addBtn" text="Add" styleClass="button-success" />
+                        <Button fx:id="deleteBtn" text="Delete Selected" styleClass="button-danger" />
                     </children>
                 </HBox>
+                <Separator />
+                <Button fx:id="refreshBtn" text="Refresh" />
             </children>
         </VBox>
     </right>

@@ -49,6 +49,10 @@ public class DashboardController {
         // Make DatePickers non-editable (calendar only)
         fromPicker.setEditable(false);
         toPicker.setEditable(false);
+        
+        // Set default dates to current date
+        fromPicker.setValue(LocalDate.now());
+        toPicker.setValue(LocalDate.now());
 
         // Recent table columns with proportional widths
         recentTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);

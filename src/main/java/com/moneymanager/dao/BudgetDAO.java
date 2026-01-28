@@ -4,6 +4,8 @@ import com.moneymanager.model.Budget;
 
 import java.sql.*;
 import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Data Access Object for {@link Budget}.
@@ -111,5 +113,51 @@ public class BudgetDAO {
         }
 
         return b;
+    }
+
+    /**
+     * Returns all budgets from the database.
+     * @return List of all budgets
+     */
+    public List<Budget> getAll() {
+        String sql = "SELECT * FROM budgets ORDER BY period DESC, category_id";
+        List<Budget> budgets = new ArrayList<>();
+
+        try (Connection conn = DatabaseManager.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            while (rs.next()) {
+                Budget b = new Budget();
+                b.setId(rs.getInt("id"));
+                b.setCategoryId(rs.getInt("category_id"));
+                b.setLimitAmount(rs.getDouble("limit_amount"));
+                b.setPeriod(YearMonth.parse(rs.getString("period")));
+                budgets.add(b);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return budgets;
+    }
+    
+    /**
+     * Deletes a budget by ID.
+     * @param id Budget identifier
+     */
+    public void delete(int id) {
+        String sql = "DELETE FROM budgets WHERE id=?";
+        
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+            
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

@@ -84,4 +84,14 @@ public class TransactionService {
     public double sumExpenses(LocalDate start, LocalDate end) {
         return transactionDAO.sumByType(TransactionType.EXPENSE, start, end);
     }
+
+    /**
+     * Deletes a transaction by ID.
+     *
+     * @param id transaction identifier
+     * @throws IllegalArgumentException if transaction not found
+     */
+    public void deleteTransaction(int id) {
+        transactionDAO.delete(id);
+    }
 }

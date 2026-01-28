@@ -19,6 +19,7 @@
                 <TableColumn fx:id="colId" text="ID" />
                 <TableColumn fx:id="colName" text="Name" />
                 <TableColumn fx:id="colType" text="Type" />
+                <TableColumn fx:id="colTypeLabel" text="Status" />
             </columns>
         </TableView>
     </center>

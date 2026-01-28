@@ -179,6 +179,24 @@ public class TransactionDAO {
 		}
 	}
 
+	/**
+	 * Deletes a transaction by ID.
+	 * @param id Transaction identifier
+	 */
+	public void delete(int id) {
+		String sql = "DELETE FROM transactions WHERE id=?";
+		
+		try (Connection conn = DatabaseManager.getConnection();
+		     PreparedStatement stmt = conn.prepareStatement(sql)) {
+			
+			stmt.setInt(1, id);
+			stmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+
 	private Transaction mapRow(ResultSet rs) throws SQLException {
 		Transaction t = new Transaction();
 		t.setId(rs.getInt("id"));

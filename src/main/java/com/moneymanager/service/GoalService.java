@@ -106,6 +106,22 @@ public class GoalService {
     }
 
     /**
+     * Deletes a goal by ID.
+     *
+     * @param id goal identifier
+     * @throws IllegalArgumentException if goal not found
+     */
+    public void deleteGoal(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid goal ID.");
+        }
+        if (goalDAO.getById(id) == null) {
+            throw new IllegalArgumentException("Goal not found.");
+        }
+        goalDAO.delete(id);
+    }
+
+    /**
      * Checks if a goal has been reached.
      *
      * @param goalId goal identifier

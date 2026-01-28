@@ -19,6 +19,10 @@
                 <TableColumn fx:id="colName" text="Name" />
                 <TableColumn fx:id="colTarget" text="Target" />
                 <TableColumn fx:id="colCurrent" text="Current" />
+                <TableColumn fx:id="colRemaining" text="Remaining" />
+                <TableColumn fx:id="colProgress" text="Progress %" />
+                <TableColumn fx:id="colDeadline" text="Deadline" />
+                <TableColumn fx:id="colStatus" text="Status" />
             </columns>
         </TableView>
     </center>
@@ -31,7 +35,7 @@
                 <Label text="Manage Goals" />
                 <TextField fx:id="nameField" promptText="Goal name" />
                 <TextField fx:id="targetField" promptText="Target amount" />
-                <DatePicker fx:id="deadlinePicker" />
+                <DatePicker fx:id="deadlinePicker" promptText="Deadline (optional)" />
                 <HBox spacing="8">
                     <children>
                         <Button fx:id="createBtn" text="Create Goal" styleClass="button-success" />
@@ -41,6 +45,9 @@
                 <Label text="Add Contribution" />
                 <TextField fx:id="contribField" promptText="Contribution amount" />
                 <Button fx:id="contribBtn" text="Add to Selected" />
+                <Separator />
+                <Button fx:id="deleteBtn" text="Delete Selected" styleClass="button-danger" />
+                <Button fx:id="refreshBtn" text="Refresh Data" />
             </children>
         </VBox>
     </right>

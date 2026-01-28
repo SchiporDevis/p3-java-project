@@ -14,6 +14,19 @@
         <Label text="Budgets" styleClass="label-title" />
     </top>
     <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colCategory" text="Category" />
+                <TableColumn fx:id="colPeriod" text="Period" />
+                <TableColumn fx:id="colLimit" text="Limit" />
+                <TableColumn fx:id="colSpent" text="Spent" />
+                <TableColumn fx:id="colRemaining" text="Remaining" />
+                <TableColumn fx:id="colProgress" text="Progress %" />
+                <TableColumn fx:id="colStatus" text="Status" />
+            </columns>
+        </TableView>
+    </center>
+    <right>
         <VBox spacing="8">
             <padding>
                 <Insets top="12" right="12" bottom="12" left="12" />
@@ -29,7 +42,10 @@
                         <Button fx:id="updateBtn" text="Update Existing" />
                     </children>
                 </HBox>
+                <Separator />
+                <Button fx:id="deleteBtn" text="Delete Selected" styleClass="button-danger" />
+                <Button fx:id="refreshBtn" text="Refresh Data" />
             </children>
         </VBox>
-    </center>
+    </right>
 </BorderPane>

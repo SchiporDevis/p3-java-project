@@ -14,6 +14,7 @@ public class CategoriesController {
     @FXML private TableColumn<Category, Number> colId;
     @FXML private TableColumn<Category, String> colName;
     @FXML private TableColumn<Category, String> colType;
+    @FXML private TableColumn<Category, String> colTypeLabel;
 
     @FXML private TextField nameField;
     @FXML private ComboBox<Category.TransactionType> typeBox;
@@ -30,13 +31,41 @@ public class CategoriesController {
     @FXML
     public void initialize() {
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        colId.prefWidthProperty().bind(table.widthProperty().multiply(0.1));
-        colName.prefWidthProperty().bind(table.widthProperty().multiply(0.6));
-        colType.prefWidthProperty().bind(table.widthProperty().multiply(0.3));
+        colId.prefWidthProperty().bind(table.widthProperty().multiply(0.08));
+        colName.prefWidthProperty().bind(table.widthProperty().multiply(0.45));
+        colType.prefWidthProperty().bind(table.widthProperty().multiply(0.22));
+        colTypeLabel.prefWidthProperty().bind(table.widthProperty().multiply(0.25));
 
         colId.setCellValueFactory(d -> new SimpleIntegerProperty(d.getValue().getId()));
         colName.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getName()));
         colType.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getType().name()));
+        colTypeLabel.setCellValueFactory(d -> {
+            String label = d.getValue().getType() == Category.TransactionType.INCOME ? "💰 INCOME" : "📉 EXPENSE";
+            return new SimpleStringProperty(label);
+        });
+
+        // Apply color-coded row styling based on type
+        table.setRowFactory(tv -> {
+            TableRow<Category> row = new TableRow<>() {
+                @Override
+                protected void updateItem(Category item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setStyle("");
+                    } else {
+                        if (item.getType() == Category.TransactionType.INCOME) {
+                            // GREEN for income
+                            setStyle("-fx-background-color: #e6ffe6; -fx-text-fill: #006600;");
+                        } else {
+                            // RED for expense
+                            setStyle("-fx-background-color: #ffe6e6; -fx-text-fill: #660000;");
+                        }
+                    }
+                }
+            };
+            return row;
+        });
+
         refreshTable();
 
         typeBox.setItems(FXCollections.observableArrayList(Category.TransactionType.values()));
@@ -47,6 +76,7 @@ public class CategoriesController {
                 c.setName(nameField.getText());
                 c.setType(typeBox.getValue());
                 categoryService.createCategory(c);
+                info("Category created!");
                 refreshTable();
                 nameField.clear();
                 typeBox.setValue(null);
@@ -62,6 +92,7 @@ public class CategoriesController {
                 sel.setName(nameField.getText().isBlank()? sel.getName() : nameField.getText());
                 if (typeBox.getValue() != null) sel.setType(typeBox.getValue());
                 categoryService.updateCategory(sel);
+                info("Category updated!");
                 refreshTable();
             } catch (Exception ex) {
                 showError(ex.getMessage());
@@ -74,6 +105,7 @@ public class CategoriesController {
             if (confirm("Delete category '" + sel.getName() + "' ?")) {
                 try {
                     categoryService.deleteCategory(sel.getId());
+                    info("Category deleted!");
                     refreshTable();
                 } catch (Exception ex) {
                     showError(ex.getMessage());
@@ -91,6 +123,7 @@ public class CategoriesController {
         return a.showAndWait().orElse(ButtonType.NO) == ButtonType.YES;
     }
 
+    private void info(String msg) { new Alert(Alert.AlertType.INFORMATION, msg, ButtonType.OK).showAndWait(); }
     private void showError(String msg) { new Alert(Alert.AlertType.ERROR, msg, ButtonType.OK).showAndWait(); }
     private void showWarn(String msg) { new Alert(Alert.AlertType.WARNING, msg, ButtonType.OK).showAndWait(); }
 }

@@ -6,6 +6,7 @@ import com.moneymanager.dao.TransactionDAO;
 import com.moneymanager.model.Budget;
 
 import java.time.YearMonth;
+import java.util.List;
 
 /**
  * Service layer for {@link Budget}.
@@ -97,6 +98,27 @@ public class BudgetService {
             return 0;
 
         return b.getLimitAmount() - computeCurrentAmount(categoryId, period);
+    }
+
+    /**
+     * Gets all budgets.
+     *
+     * @return list of all budgets
+     */
+    public List<Budget> getAll() {
+        return budgetDAO.getAll();
+    }
+    
+    /**
+     * Deletes a budget by ID.
+     *
+     * @param id budget identifier
+     * @throws IllegalArgumentException if budget not found
+     */
+    public void deleteBudget(int id) {
+        if (budgetDAO.getById(id) == null)
+            throw new IllegalArgumentException("Budget not found");
+        budgetDAO.delete(id);
     }
 
     /**

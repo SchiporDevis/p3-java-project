@@ -1,46 +1,63 @@
-# Titlu proiect
-Money Manager
+# Money Manager - Personal Budget Tracker
 
 ### Student
 Schipor Devis
 
 ## Descriere
-Aplicatia va ajuta utilizatorul sa isi gestioneze bugetul personal, sa isi urmareasca veniturile si cheltuielile, sa obtina o imagine clara asupra situatiei financiare.
+Aplicația ajută utilizatorul să-și gestioneze bugetul personal, să-și urmărească veniturile și cheltuielile, să obțină o imagine clară asupra situației financiare cu ajutorul unor tabele color-coded, progrese vizuale și analize financiare.
 
 ## Obiective
-Generale:
-- Implementarea unei interfete grafice folosind JavaFX sau Swing
-- Gestionarea datelor intr-o baza de date relationala
-- Impartirea codului in pachete, metode - clean code
-- Documentarea codului folosind JavaDoc
-- Testarea automata a proiectului prin scrierea de teste unitare
 
-Obiective referitoare la functionalitati:
-- Implementarea unui sistem de filtrare, sortare și raportare a datelor financiare.
-- Realizarea unei analize financiare automate (calcule, indicatori, sugestii)
-- Integrarea unor grafice vizuale pentru o prezentare intuitivă a veniturilor și cheltuielilor
-- (Optional) Implementarea autentificarii si salvarii datelor per utilizator
+### Generale:
+- ✅ Implementarea unei interfete grafice folosind JavaFX
+- ✅ Gestionarea datelor într-o bază de date relațională (MySQL)
+- ✅ Împărțirea codului în pachete, metode - clean code
+- ✅ Documentarea codului folosind JavaDoc
+- ✅ Testarea automată a proiectului prin scrierea de teste unitare
 
-Obiectiv final: o aplicatie complet functionala, cu interfata grafica, capabila sa stocheze si sa analizeze date financiare reale intr-o baza de date SQL 
+### Obiective referitoare la functionalitati:
+- ✅ Gestionarea conturilor bancare (create, update, delete, view current balance)
+- ✅ Implementarea unui sistem de categorii (income/expense) cu color-coding
+- ✅ Gestionarea tranzacțiilor (add, delete, view by account with color-coded rows)
+- ✅ Gestionarea bugetelor cu progres visual (color-coded: OK, CAUTION, WARNING, OVERSPENT)
+- ✅ Gestionarea obiectivelor cu progres tracker și culori motivante (gray→yellow→blue→green)
+- ✅ Analiză financiară pe dashboard cu statistici
+- ✅ Filtrare și sortare a datelor financiare
+- ✅ Rapoarte și indicatori financiari automati
 
-## Arhitectura (draft - va fi completata ulterior)
-Clase principale:
-- Cont: gestioneaza informatiile despre conturi financiare
-- Tranzactie: reprezinta o operatie de venit/cheltuiala
-- Categorie: clasifica tranzactiile pe tipuri
-- Utilizator: gestioneaza datele personale (in cazul mai multor utilizatori) si preferintele
-- RaportFinanciar: genereaza statistici si grafice
-- Buget: stabileste limite per categorie/cont
-- DatabaseManager: gestioneaza conexiunea si operatiile cu baza de date
+### Obiectiv final:
+Aplicație complet funcțională cu interfață grafică profesională, capabilă să stocheze și să analizeze date financiare reale într-o bază de date SQL cu vizualizări color-coded pentru ușor de scanat și intuitiv de înțeles.
 
-## Functionalitati/Exemple utilizare
- Utilizatorul va putea sa: 
-- gestioneze unul sau mai multe conturi
-- gestioneze tranzactii de tip venit sau cheltuiala, pe mai multe categorii personalizabile
-- gestioneze categorii de venit / cheltuieli ("Mancare", "Haine", "Transport", "Salariu")
-- filtreze/sorteze tranzactiile dupa tip/categorie/perioada/interval etc
-- vizualizeze cheltuielile si veniturile sub forma de grafice pentru o analiza mai buna a situatiei financiare
-- vizualizeze indicatori financiari automati precum: economii lunare/ media cheltuielilor/ atentionari (ex: "Luna aceasta cheltuielile pentru iesiri in oras au crescut cu 25% fata de luna trecuta").
+## Arhitectura
 
-### Resurse (se va completa ulterior)
+### Pachete principale:
+- **com.moneymanager** - Main application entry point
+- **com.moneymanager.dao** - Data Access Objects (AccountDAO, TransactionDAO, BudgetDAO, GoalDAO, CategoryDAO, etc.)
+- **com.moneymanager.service** - Business logic services (AccountService, TransactionService, BudgetService, GoalService, CategoryService)
+- **com.moneymanager.model** - Domain models (Account, Transaction, Category, Budget, Goal, GoalContribution)
+- **com.moneymanager.ui** - JavaFX controllers (AccountsController, TransactionsController, BudgetsController, GoalsController, CategoriesController, DashboardController, MainLayoutController)
+- **com.moneymanager.util** - Utilities (ValidationUtils, FormatUtils, SceneNavigator)
+
+### Modele principale:
+- **Account** - Gestionează informațiile despre conturi financiare (name, initial_balance, current balance)
+- **Transaction** - Reprezintă o operație de venit/cheltuiala (type, amount, date, category, account, description)
+- **Category** - Clasifică tranzacțiile pe tipuri (INCOME/EXPENSE cu color-coding)
+- **Budget** - Stabilește limite per categorie cu urmărire de progress (limit_amount, period, spent, remaining, status)
+- **Goal** - Obiective de economisire cu progres vizual (target_amount, current_amount, deadline, progress%)
+- **GoalContribution** - Contribuții la un obiectiv (goal_id, amount, date)
+
+### Bază de date:
+- MySQL cu 6 tabele principale
+- Relații between tables (foreign keys)
+
+
+## Tehnologii Folosite
+
+- **JavaFX 21** - GUI Framework
+- **MySQL** - Bază de date
+- **JDBC** - Database connectivity
+- **FXML** - UI markup language
+- **Maven** - Build tool
+- **Java 17+** - Programming language
+
 

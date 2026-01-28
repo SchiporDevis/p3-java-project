@@ -111,6 +111,24 @@ public class GoalDAO {
     }
 
     /**
+     * Deletes a goal by ID.
+     * @param id Goal identifier
+     */
+    public void delete(int id) {
+        String sql = "DELETE FROM goals WHERE id=?";
+        
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * Maps a single result set row to a {@link Goal} object.
      *
      * @param rs result set positioned on a valid row
